@@ -1,4 +1,4 @@
-@if (Session::has('message'))
+﻿@if (Session::has('message'))
 
 <div class="alert alert-success alert-dismissible">
     <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
@@ -35,7 +35,7 @@
 
                         <div class="product-entry border">
                             <a href="{{ route('descriptionProduct',$save->id) }}" class="prod-img">
-                                <img src="storage/product-img/{{$save->img  }}" class="img-fluid" alt="Free html5 bootstrap 4 template">
+                                <img src="{{ asset('storage/product-img/' . $save->img) }}" class="img-fluid" alt="Free html5 bootstrap 4 template">
                             </a>
 
                             <div class="desc">
@@ -58,7 +58,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 text-center">
-                        <p><a href="#" class="btn btn-primary btn-lg">Shop All Products</a></p>
+                        <p><a href="/" class="btn btn-primary btn-lg">Shop All Products</a></p>
                     </div>
                 </div>
             </div>

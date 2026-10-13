@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 
@@ -28,7 +28,7 @@
     @endif
     <section class="section">
         <div class="section-body">
-            <div class="col-9">
+            <div class="col-10">
                 <div class="card">
                     <div class="card-header">
                       <h4>All Orders</h4>
@@ -85,7 +85,7 @@
                                 @endif
                               </td>
                               <td>
-                                  <img alt="image" src="storage/product-img/{{$order->img}}"  width="85"
+                                  <img alt="image" src="{{ asset('storage/product-img/' . $order->img) }}"  width="85"
                                   data-toggle="tooltip" title="Wildan Ahdian">
                                 </td>
                                 <td>

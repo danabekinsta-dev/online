@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 
@@ -69,7 +69,7 @@
                               <td>{{$product->category}}</td>
                               <td>{{$product->name}}</td>
                             <td>
-                                <img alt="image" src="storage/product-img/{{$product->img}}"  width="85"
+                                <img alt="image" src="{{ asset('storage/product-img/' . $product->img) }}"  width="85"
                                 data-toggle="tooltip" title="Wildan Ahdian">
                             </td>
                             <td>{{$product->price}} $</td>

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
-use App\Models\Cart;
+use App\Models\Cart;    
 use App\Models\Order;
 use App\Models\Save;
 use Illuminate\Support\Facades\DB;
@@ -51,14 +51,20 @@ class MineController extends Controller
         if (Auth::check()) {
 
             $product = Product::findOrFail($id);
-            // dd($product);
+            // dd($product);   
             $user = Auth::user();
+       
+            
+                if($product->discount_price==NULL){
+                    $price = $product->price;
+                }else{
+                    $price = $product->discount_price;
+                }
+            if($product->quantity > $request->quantity){
 
-            if($product->discount_price==NULL){
-                $price = $product->price;
-            }else{
-                $price = $product->discount_price;
-            }
+
+
+
 
             $total_price = $request->quantity*$price;
             Cart::create([
@@ -76,8 +82,14 @@ class MineController extends Controller
             ]);
             return redirect()->route('cartViewProduct');
         }else{
-            return redirect()->route('login')->with('message','To add to the cart you need to log in!');
+            return redirect()->back()->with('message','We have not more products');
         }
+    }else{
+            return redirect()->route('login')->with('message','To add to the cart you need to log in!');
+        
+    }
+
+    
 
 
     }
@@ -93,7 +105,8 @@ class MineController extends Controller
             }else{
                 $price = $product->discount_price;
             }
-
+            if($product->quantity > $request->quantity){
+            
             $total_price = $request->quantity*$price;
             Cart::create([
                 'product_id'=>$product->id,
@@ -109,6 +122,9 @@ class MineController extends Controller
                 'quantity'=>$request->quantity
             ]);
             return redirect()->route('cartViewProduct');
+        }else{
+            return redirect()->back()->with('message','We have not more products');
+        }
         }else{
             return redirect()->route('login')->with('message','To add to the cart you need to log in!');
         }

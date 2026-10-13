@@ -1,7 +1,13 @@
+﻿@if (Session::has('message'))
+
+<div class="alert alert-success alert-dismissible">
+    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+    <strong>{{session()->get('message')}}</strong>
+</div>
+@endif
 <!DOCTYPE HTML>
 <html>
 	<head>
-        <base href="/public">
         <title>Footwear - Free Bootstrap 4 Template by Colorlib</title>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -40,7 +46,7 @@
                             <aside class="col-lg-4">
                               <div class="border rounded-4 mb-3 d-flex justify-content-center">
                                 <a data-fslightbox="mygalley" class="rounded-4" target="_blank" data-type="image" href="#">
-                                  <img style="max-width: 100%; max-height: 100vh; margin: auto;" class="rounded-4 fit" src="storage/product-img/{{$product->img  }}" />
+                                  <img style="max-width: 100%; max-height: 100vh; margin: auto;" class="rounded-4 fit" src="{{ asset('storage/product-img/' . $product->img) }}" />
                                 </a>
                               </div>
                               {{-- <div class="d-flex justify-content-center mb-3">

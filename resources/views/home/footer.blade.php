@@ -5,11 +5,11 @@
                 <h4>About Footwear</h4>
                 <p>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life</p>
                 <p>
-                    <ul class="colorlib-social-icons">
-                        <li><a href="#"><i class="icon-twitter"></i></a></li>
-                        <li><a href="#"><i class="icon-facebook"></i></a></li>
-                        <li><a href="#"><i class="icon-linkedin"></i></a></li>
-                        <li><a href="#"><i class="icon-dribbble"></i></a></li>
+                    <ul class="colorlib-social-icons"><br>
+                        {{-- <li><a href="#"><i class="icon-twitter"></i></a></li> --}}
+                        {{-- <li><a href="#"><i class="icon-facebook"></i></a></li> --}}
+                        <li><a href="https://www.instagram.com/karsu.academy?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="icon-instagram"></i></a></li>
+                        {{-- <li><a href="#"><i class="icon-dribbble"></i></a></li> --}}
                     </ul>
                 </p>
             </div>
@@ -52,15 +52,15 @@
             <div class="col footer-col">
                 <h4>Contact Information</h4>
                 <ul class="colorlib-footer-links">
-                    <li>291 South 21th Street, <br> Suite 721 New York NY 10016</li>
-                    <li><a href="tel://1234567920">+ 1235 2355 98</a></li>
-                    <li><a href="mailto:info@yoursite.com">info@yoursite.com</a></li>
-                    <li><a href="#">yoursite.com</a></li>
+                    <li>Sh.Abdirov</li>
+                    <li><a href="tel://1234567920">+ 998907083636</a></li>
+                    <li><a href="mailto:info@yoursite.com">karsu@gmail.com</a></li>
+                    <li>Karsu.com</li>
                 </ul>
             </div>
         </div>
     </div>
-    <div class="copy">
+    {{-- <div class="copy">
         <div class="row">
             <div class="col-sm-12 text-center">
                 <p>
@@ -71,5 +71,5 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
                 </p>
             </div>
         </div>
-    </div>
+    </div> --}}
 </footer>
