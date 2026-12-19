@@ -2,49 +2,78 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    public function categoryIndex(){
-        $categories = Category::paginate(5);
-        return view("admin.category-add",compact("categories"));
+    private const PAGE_SIZE = 15;
+
+    public function categoryIndex(): View
+    {
+        return $this->categoryList();
     }
 
-    public function categoryAdd(){
-        $categories = Category::paginate(5);
-        return view("admin.category-add",compact("categories"));
+    public function categoryAdd(): View
+    {
+        return $this->categoryList();
     }
-    public function categoryStore(Request $request){
 
-        $request->validate([
-            'name' => 'required',
+    public function categoryStore(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique('categories', 'name')],
         ]);
 
+        Category::create($validated);
 
-        Category::create($request->all());
         return redirect()->route('categoryIndex')->with('message', 'Category created successfully!');
-
-
     }
-    public function categoryEdit($id){
-    {
 
+    public function categoryEdit(int $id): View
+    {
         $category = Category::findOrFail($id);
-        // dd($category);
+
         return view('admin.category-edit', compact('category'));
     }
+
+    public function categoryUpdate(Request $request): RedirectResponse
+    {
+        $id = $request->validate([
+            'id' => ['required', 'integer', 'exists:categories,id'],
+        ])['id'];
+        $validated = $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'name')->ignore($id),
+            ],
+        ]);
+
+        Category::findOrFail($id)->update(['name' => $validated['name']]);
+
+        return redirect()->route('categoryIndex')->with('message', 'Category updated successfully!');
     }
-    public function categoryUpdate(Request $request){
-        $request->validate([
-            'name'=> 'required',
-            ]);
-            Category::findOrFail($request->id)->update($request->all());
-            return redirect()->route('categoryIndex')->with('message','Category updated successfully');
-}
-    public function categoryDelete($id){
+
+    public function categoryDelete(int $id): RedirectResponse
+    {
         Category::findOrFail($id)->delete();
-        return redirect()->route('categoryIndex')->with('message','Category deleted Successfully!');
-}
+
+        return redirect()->route('categoryIndex')->with('message', 'Category deleted successfully!');
+    }
+
+    private function categoryList(): View
+    {
+        $categories = Category::query()
+            ->select(['id', 'name', 'created_at'])
+            ->orderBy('name')
+            ->simplePaginate(self::PAGE_SIZE)
+            ->withQueryString();
+
+        return view('admin.category-add', compact('categories'));
+    }
 }

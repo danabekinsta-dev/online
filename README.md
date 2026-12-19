@@ -21,6 +21,26 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Local setup
+
+This storefront uses Laravel 10, Blade, and Vite. To install it locally:
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# Configure DB_* in .env, then:
+php artisan migrate
+php artisan storage:link
+npm ci
+npm run build
+php artisan serve
+```
+
+The Vite 8 toolchain requires Node.js `^20.19.0` or `>=22.12.0`. Run the feature suite with `php artisan test`; it uses an in-memory SQLite database. Set `users.user_type` to `1` only for trusted administrator accounts; registrations always create regular users.
+
+For production deployments, set `APP_ENV=production` and `APP_DEBUG=false`, build assets with `npm run build`, then run `php artisan optimize` after environment and database configuration are in place.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

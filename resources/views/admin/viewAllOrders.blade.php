@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 
@@ -35,7 +35,7 @@
                       <div class="card-header-form">
                         <form action = "{{route('orderSearch')}}" method = "GET">
                           <div class="input-group">
-                            <input type="text" name="search" class="form-control" placeholder="Search">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Search" maxlength="100">
                             <div class="input-group-btn">
                               <button class="btn btn-primary"><i class="fas fa-search"></i></button>
                             </div>
@@ -44,7 +44,7 @@
                       </div>
                     </div>
                     @php
-                        $i = 1;
+                        $i = $orders->firstItem() ?? 1;
                     @endphp
                     <div class="card-body p-0">
                       <div class="table-responsive">
@@ -62,9 +62,9 @@
                             <th>Order Status</th>
                             <th>Image</th>
                             <th>Action</th>
-                            <th>Chek</th>
+                            <th>Invoice</th>
                           </tr>
-                          @foreach ($orders  as $order)
+                          @forelse ($orders as $order)
 
                           <tr>
                               <td>{{$i}}</td>
@@ -77,43 +77,38 @@
                               <td>{{$order->total_price}}</td>
                               <td>{{$order->quantity}}</td>
                               <td>
-                                @if ($order->order_status == "Accepted")
-
-                                <div class="badge badge-info">{{$order->order_status}}</div>
-                                @else
-                                <div class="badge badge-danger">{{$order->order_status}}</div>
-                                @endif
+                                <span class="badge badge-{{ $order->order_status === 'Accepted' ? 'success' : 'warning' }}">{{ $order->order_status }}</span>
                               </td>
                               <td>
-                                  <img alt="image" src="{{ asset('storage/product-img/' . $order->img) }}"  width="85"
-                                  data-toggle="tooltip" title="Wildan Ahdian">
+                                  <img alt="{{ $order->product_name }}" src="{{ asset($order->img ? 'storage/product-img/'.$order->img : 'home/images/item-1.jpg') }}" width="85" loading="lazy" decoding="async">
                                 </td>
                                 <td>
-                              @if ($order->order_status == "Accepted")
-
-                              <div class="btn btn-warning">{{'Delivered'}}</div>
-                              @else
-
-                              <a href="{{route('updateStatus',$order->id)}}" class="btn btn-primary"></i>Accept<i class="bi bi-check-square-fill"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-square-fill" viewBox="0 0 16 16">
-                                <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm10.03 4.97a.75.75 0 0 1 .011 1.05l-3.992 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.75.75 0 0 1 1.08-.022z"/>
-                            </svg></a></td>
-                            @endif
-                            <td>
-                                @if ($order->order_status == "Accepted")
-
-                                <a href="{{route('pdf',$order->id)}}" class="badge btn-success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
-                                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
-                                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
-                                  </svg></a>
-                                @else
-                                
-                                @endif
+                                  @if ($order->order_status === 'Accepted')
+                                    <span class="text-muted">—</span>
+                                  @else
+                                    <form action="{{ route('updateStatus', $order->id) }}" method="POST">
+                                      @csrf
+                                      <button type="submit" class="btn btn-primary">Accept</button>
+                                    </form>
+                                  @endif
+                                </td>
+                                <td>
+                                  @if ($order->order_status === 'Accepted')
+                                    <a href="{{ route('pdf', $order->id) }}" class="badge btn-success" aria-label="Download invoice for {{ $order->product_name }}">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                                      </svg>
+                                    </a>
+                                  @endif
                                 </td>
                         </tr>
                         @php
                             $i++;
                         @endphp
-                        @endforeach
+                        @empty
+                          <tr><td colspan="13" class="text-center py-4 text-muted">No orders found.</td></tr>
+                        @endforelse
                       </table>
                     </div>
                   </div>

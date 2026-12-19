@@ -1,15 +1,10 @@
-@if (Session::has('message'))
-
-<div class="alert alert-success alert-dismissible">
-    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-    <strong>{{session()->get('message')}}</strong>
-</div>
-@endif
 <!DOCTYPE HTML>
 <html>
 	<head>
-	<title>Footwear - Free Bootstrap 4 Template by Colorlib</title>
+	<title>Footwear — Online Store</title>
             @include('home.css')
+        <link rel="stylesheet" href="{{ asset('home/css/animate.css') }}">
+        <link rel="stylesheet" href="{{ asset('home/css/flexslider.css') }}">
 	</head>
 	<body>
 
@@ -17,6 +12,13 @@
 
 	<div id="page">
 		@include('home.header')
+
+        @if (session('message'))
+            <div class="alert alert-info alert-dismissible" role="alert">
+                <span>{{ session('message') }}</span>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">&times;</button>
+            </div>
+        @endif
 
         @include('home.slider')
 
@@ -35,7 +37,7 @@
 		<a href="#" class="js-gotop"><i class="ion-ios-arrow-up"></i></a>
 	</div>
 
-    @include('home.js')
+    @include('home.js', ['includeSlider' => true])
 
 	</body>
 </html>

@@ -1,13 +1,9 @@
-﻿
+
 <!DOCTYPE HTML>
 <html>
 	<head>
-	<title>Footwear - Free Bootstrap 4 Template by Colorlib</title>
-   <meta charset="utf-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="stylesheet" href="home/cart.css">
+	<title>Shopping Cart — Footwear</title>
 	@include('home.css')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	</head>
 	<body>
 
@@ -42,31 +38,20 @@
                             <div class="row mb-4 d-flex justify-content-between align-items-center">
                               <div class="col-md-2 col-lg-2 col-xl-2">
                                 <img
-                                  src="{{ asset('storage/product-img/' . $cart->img) }}"
-                                  class="img-fluid rounded-3" alt="Cotton T-shirt">
+                                  src="{{ asset($cart->img ? 'storage/product-img/'.$cart->img : 'home/images/item-1.jpg') }}"
+                                  class="img-fluid rounded-3" alt="{{ $cart->product_name }}" loading="lazy" decoding="async">
                               </div>
                               <div class="col-md-3 col-lg-3 col-xl-3">
                                 <h6 class="text-muted">{{$cart->product_name}}</h6>
                               </div>
-                              {{-- <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                                <button class="btn btn-link px-2"
-                                  onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                                  <i class="fas fa-minus"></i>
-                                </button>
-
-                                <input id="form1" min="0" name="quantity" value="1" type="number"
-                                  class="form-control form-control-sm" />
-
-                                <button class="btn btn-link px-2"
-                                  onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                                  <i class="fas fa-plus"></i>
-                                </button>
-                              </div> --}}
                               <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
                                 <h6 class="mb-0">$ {{$cart->total_price}}</h6>
                               </div>
                               <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                                <a href="{{route('deleteFromCart',$cart->id)}}" class="text-muted"><i class="fas fa-times"></i></a>
+                                <form action="{{ route('deleteFromCart', $cart->id) }}" method="POST">
+                                  @csrf
+                                  <button type="submit" class="btn btn-link text-muted p-0" aria-label="Remove {{ $cart->product_name }} from cart"><i class="ion-ios-close" aria-hidden="true"></i></button>
+                                </form>
                               </div>
                             </div>
                             <hr class="my-4">
@@ -76,6 +61,9 @@
                                 $total_price = $total_price+$cart->total_price;
                             @endphp
                             @endforeach
+                            @if ($i === 0)
+                                <p class="text-muted">Your cart is empty.</p>
+                            @endif
                             <div class="d-flex justify-content-between align-items-center mb-5">
                                 <h1 class="fw-bold mb-0 text-black">In The Cart</h1>
                                 @if ($i == 1)
@@ -91,7 +79,7 @@
 
                             <div class="pt-5">
                               <h6 class="mb-0"><a href="/" class="text-body"><i
-                                    class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
+                                    class="icon-arrow-left mr-2" aria-hidden="true"></i>Back to shop</a></h6>
                             </div>
                           </div>
                         </div>
@@ -130,11 +118,10 @@
                                 @csrf
                             <div class="d-flex justify-content-between mb-5">
                               <h5 class="text-uppercase">Total price</h5>
-                              <h5>$ {{$total_price}}</h5>
+                              <h5>$ {{ number_format($total_price, 2) }}</h5>
                             </div>
 
-                            <button type="submit" style="color: white" class="btn bg-dark btn-block btn-lg"
-                              >Order</button>
+                            <button type="submit" style="color: white" class="btn bg-dark btn-block btn-lg" @disabled($i === 0)>Order</button>
                             </form>
                           </div>
                         </div>
