@@ -36,44 +36,49 @@
                     <form action="{{route('productStore')}}" method="post" enctype="multipart/form-data">
                         @csrf
                     <div class="card-body">
+                        @if ($errors->any())
+                            <div class="alert alert-danger" role="alert">
+                                <ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                            </div>
+                        @endif
                         <div class="form-group">
                           <label>Category</label>
                           <select name="category" class="form-control">
                             @foreach ($categories as $category)
-                            <option $value = "{{$category->name}}" >{{$category->name}}</option>
+                            <option value="{{ $category->name }}" @selected(old('category') === $category->name)>{{ $category->name }}</option>
                             @endforeach
                           </select>
                         </div>
                       <div class="form-group">
                         <label>Name</label>
-                        <input name="name" type="text" class="form-control">
+                        <input name="name" value="{{ old('name') }}" type="text" maxlength="255" class="form-control" required>
                       </div>
                       <div class="form-group">
                         <label>Description</label>
-                        <textarea name="desc" class="form-control"></textarea>
+                        <textarea name="desc" class="form-control" maxlength="10000" required>{{ old('desc') }}</textarea>
                       </div>
                       <div class="form-group">
                         <label>Price</label>
-                        <input name="price" type="text" class="form-control">
+                        <input name="price" value="{{ old('price') }}" type="number" min="0" step="0.01" class="form-control" required>
                       </div>
                       <div class="form-group">
                         <label>Discount Price</label>
-                        <input name="discount_price" type="text" class="form-control">
+                        <input name="discount_price" value="{{ old('discount_price') }}" type="number" min="0" step="0.01" class="form-control">
                       </div>
                       <div class="form-group">
                         <label>Quantity</label>
-                        <input name="quantity" type="text" class="form-control">
+                        <input name="quantity" value="{{ old('quantity') }}" type="number" min="0" step="1" class="form-control" required>
                       </div>
                       <div class="form-group">
                         <label>Product Image</label>
-                        <input name="img" type="file" class="form-control">
+                        <input name="img" type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control" required>
                       </div>
                     </div>
                     <div class="card-footer text-right">
                       <button class="btn btn-primary mr-1" type="submit">Submit</button>
                     </div>
-                  </div>
                 </form>
+                </div>
             </div>
         </div>
 

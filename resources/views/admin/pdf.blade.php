@@ -3,113 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <title>Document</title>
+    <title>Invoice #{{ $desc->id }}</title>
+    <style>
+        @page { margin: 28px; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: #1f2937;
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .invoice { border: 1px solid #d1d5db; }
+        .top-bar, .bottom-bar { height: 12px; background: #111827; }
+        .content { padding: 28px; }
+        .header-table, .customer-table, .items-table, .totals-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .header-table { margin-bottom: 28px; }
+        .header-table td { width: 50%; vertical-align: top; }
+        .brand { color: #b91c1c; font-size: 24px; font-weight: bold; }
+        .company { text-align: right; }
+        .muted { color: #6b7280; }
+        .invoice-heading { margin-bottom: 22px; }
+        .invoice-heading h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: 1px; }
+        .customer-table { margin-bottom: 24px; }
+        .customer-table th, .customer-table td,
+        .items-table th, .items-table td,
+        .totals-table th, .totals-table td {
+            padding: 9px 10px;
+            border: 1px solid #d1d5db;
+            text-align: left;
+            vertical-align: top;
+        }
+        .customer-table th { width: 28%; background: #f3f4f6; }
+        .items-table thead th { background: #f3f4f6; }
+        .items-table td.number, .items-table th.number { text-align: right; }
+        .totals-table { width: 45%; margin: 18px 0 0 auto; }
+        .totals-table th { background: #f3f4f6; }
+        .totals-table td { text-align: right; }
+        .signature { margin-top: 34px; }
+    </style>
 </head>
 <body>
-    <div class="card">
-        <div class="card-header bg-black"></div>
-        <div class="card-body">
+    <div class="invoice">
+        <div class="top-bar"></div>
+        <main class="content">
+            <table class="header-table">
+                <tr>
+                    <td>
+                        <div class="brand">Footwear</div>
+                        <div class="muted">Order invoice</div>
+                    </td>
+                    <td class="company">
+                        <strong>Company</strong><br>
+                        Street Sh.Abdirov<br>
+                        +998(90)708-36-36<br>
+                        karsu@mail.com
+                    </td>
+                </tr>
+            </table>
 
-          <div class="container">
-            <div class="row">
-              <div class="col-xl-12">
-                <i class="far fa-building text-danger fa-6x float-start"></i>
-              </div>
+            <div class="invoice-heading">
+                <h1>INVOICE</h1>
+                <div class="muted">Order #{{ $desc->id }} · {{ $desc->created_at }}</div>
             </div>
 
+            <table class="customer-table">
+                <tr><th>Customer</th><td>{{ $desc->user_name }}</td></tr>
+                <tr><th>Email</th><td>{{ $desc->email }}</td></tr>
+                <tr><th>Phone</th><td>{{ $desc->phone }}</td></tr>
+                <tr><th>Address</th><td>{{ $desc->address }}</td></tr>
+            </table>
 
-            <div class="row">
-              <div class="col-xl-12">
-
-
-                  <ul class="list-unstyled float-end">
-                    <li style="font-size: 30px; color: red;">Company</li>
-                    <li>Street Sh.Abdirov</li>
-                    <li>+998(90)708-36-36</li>
-                    <li>karsu@mail.com</li>
-                  </ul>
-                </div>
-            </div>
-
-            <div class="row mx-3">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Customer Name:</th>
-                            <th scope="col">{{$desc->user_name}}</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">Customer Phone:</th>
-                            <th scope="col">+{{$desc->phone}}</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">Customer E-mail:</th>
-                            <th scope="col">{{$desc->email}}</th>
-                        </tr>
-                    </thead>
-                </table>
-            </div>
-            <div class="row text-center">
-              <h3 class="text-uppercase text-center mt-3" style="font-size: 40px;">Invoice</h3>
-              <p>{{$desc->id}}</p>
-            </div>
-
-            <div class="row mx-3">
-
-              <table class="table">
+            <table class="items-table">
                 <thead>
-                  <tr>
-                    <th scope="col">Description</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Price</th>
-                  </tr>
+                    <tr>
+                        <th>Description</th>
+                        <th class="number">Quantity</th>
+                        <th class="number">Unit price</th>
+                        <th class="number">Line total</th>
+                    </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>{{$desc->product_name}}</td>
-                    <td><i class="fas fa-dollar-sign"></i> {{$desc->quantity}} </td>
-                    <td><i class="fas fa-dollar-sign"></i> {{$desc->product_price}} $</td>
-                  </tr>
+                    <tr>
+                        <td>{{ $desc->product_name }}</td>
+                        <td class="number">{{ $desc->quantity }}</td>
+                        <td class="number">${{ number_format((float) $desc->product_price, 2) }}</td>
+                        <td class="number">${{ number_format((float) $desc->total_price, 2) }}</td>
+                    </tr>
                 </tbody>
-              </table>
+            </table>
 
-            </div>
-            <div class="row">
-              <div class="col-xl-8">
-                <ul class="list-unstyled float-end me-0">
-                  <li><span class="me-3 float-start">Total Price:</span><i class="fas fa-dollar-sign"></i> {{$desc->total_price}} $
-                  </li>
+            <table class="totals-table">
+                <tr>
+                    <th>Total</th>
+                    <td class="number">${{ number_format((float) $desc->total_price, 2) }}</td>
+                </tr>
+            </table>
 
-                  {{-- <li> <span class="me-5">Discount price:</span><i class="fas fa-dollar-sign"></i> 500,00</li> --}}
-                  {{-- <li><span class="float-start" style="margin-right: 35px;">Shippment: </span><i
-                      class="fas fa-dollar-sign"></i> 500,00</li> --}}
-                </ul>
-              </div>
-            </div>
-            <hr>
-            <div class="row">
-              <div class="col-xl-8" style="margin-left:60px">
-                <p class="float-end"
-                  style="font-size: 30px; color: red; font-weight: 400;font-family: Arial, Helvetica, sans-serif;">
-                  Total:
-                  <span><i class="fas fa-dollar-sign"></i> {{$desc->total_price}} $</span></p>
-              </div>
-
-            </div>
-
-            <div class="row mt-2 mb-5">
-              <p class="fw-bold">Date: <span class="text-muted">{{$desc->created_at}}</span></p>
-              <p class="fw-bold mt-3">Signature:</p>
-            </div>
-
-          </div>
-
-
-
-        </div>
-        <div class="card-footer bg-black"></div>
-      </div>
+            <p class="signature"><strong>Signature:</strong> ______________________________</p>
+        </main>
+        <div class="bottom-bar"></div>
+    </div>
 </body>
 </html>

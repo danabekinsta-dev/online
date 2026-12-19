@@ -106,6 +106,8 @@
 	
 
 	var contentWayPoint = function() {
+		if (!$.fn.waypoint || !$('.animate-box').length) return;
+
 		var i = 0;
 		$('.animate-box').waypoint( function( direction ) {
 
@@ -202,8 +204,10 @@
 
 
 	var sliderMain = function() {
-		
-	  	$('#colorlib-hero .flexslider').flexslider({
+		var slider = $('#colorlib-hero .flexslider');
+		if (!$.fn.flexslider || !slider.length) return;
+
+		slider.flexslider({
 			animation: "fade",
 			slideshowSpeed: 5000,
 			directionNav: true,
@@ -226,6 +230,8 @@
 
 	// Owl Carousel
 	var owlCrouselFeatureSlide = function() {
+		if (!$.fn.owlCarousel) return;
+
 		var owl = $('.owl-carousel');
 		owl.owlCarousel({
 		   animateOut: 'fadeOut',
@@ -264,23 +270,13 @@
 	};
 
 	var parallax = function() {
-
-		if ( !isMobile.any() ) {
+		if (!isMobile.any() && $.fn.stellar && $('[data-stellar-background-ratio]').length) {
 			$(window).stellar({
 				horizontalScrolling: false,
-				hideDistantElements: false, 
+				hideDistantElements: false,
 				responsive: true
-
 			});
 		}
-	};
-
-	var datePicker = function() {
-		// jQuery('#time').timepicker();
-		jQuery('.date').datepicker({
-		  'format': 'm/d/yyyy',
-		  'autoclose': true
-		});
 	};
 
 
@@ -297,7 +293,6 @@
 		loaderPage();
 		owlCrouselFeatureSlide();
 		parallax();
-		datePicker();
 	});
 
 

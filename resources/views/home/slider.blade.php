@@ -12,14 +12,14 @@
                                    <h2 class="head-2">Shop</h2>
                                    <h2 class="head-3">Collection</h2>
                                    <p class="category"><span>New trending shoes</span></p>
-                                   <p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+                                   <p><a href="{{ route('home') }}#products" class="btn btn-primary">Shop Collection</a></p>
                                </div>
                            </div>
                        </div>
                    </div>
                </div>
            </li>
-           <li style="background-image: url(home/images/phone.png);">
+           <li style="background-image: url('{{ asset('home/images/phone.webp') }}');">
                <div class="overlay"></div>
                <div class="container-fluid">
                    <div class="row">
@@ -30,14 +30,14 @@
                                    <h2 class="head-2">Sale</h2>
                                    <h2 class="head-3"><strong class="font-weight-bold">50%</strong> Off</h2>
                                    <p class="category"><span>Big sale phones</span></p>
-                                   <p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+                                   <p><a href="{{ route('home') }}#products" class="btn btn-primary">Shop Collection</a></p>
                                </div>
                            </div>
                        </div>
                    </div>
                </div>
            </li>
-           <li style="background-image: url(home/images/img_bg_3.jpg);">
+           <li style="background-image: url('{{ asset('home/images/img_bg_3.webp') }}');">
                <div class="overlay"></div>
                <div class="container-fluid">
                    <div class="row">
@@ -48,7 +48,7 @@
                                    <h2 class="head-2">Arrival</h2>
                                    <h2 class="head-3">up to <strong class="font-weight-bold">30%</strong> off</h2>
                                    <p class="category"><span>New stylish shoes for men</span></p>
-                                   <p><a href="#" class="btn btn-primary">Shop Collection</a></p>
+                                   <p><a href="{{ route('home') }}#products" class="btn btn-primary">Shop Collection</a></p>
                                </div>
                            </div>
                        </div>

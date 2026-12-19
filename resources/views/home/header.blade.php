@@ -6,10 +6,10 @@
                     <div id="colorlib-logo"><a href="/">Footwear</a></div>
                 </div>
                 <div class="col-sm-5 col-md-3">
-                <form action="#" class="search-wrap">
+                <form action="{{ route('home') }}" method="GET" class="search-wrap" role="search">
                    <div class="form-group">
-                      <input type="search" class="form-control search" placeholder="Search">
-                      <button class="btn btn-primary submit-search text-center" type="submit"><i class="icon-search"></i></button>
+                      <input type="search" name="q" value="{{ request('q') }}" class="form-control search" placeholder="Search products" aria-label="Search products" maxlength="100">
+                      <button class="btn btn-primary submit-search text-center" type="submit" aria-label="Submit product search"><i class="icon-search" aria-hidden="true"></i></button>
                    </div>
                 </form>
              </div>
@@ -34,13 +34,14 @@
                         @if (Route::has('login'))
                             @auth
 
+                            <li class="cart"><a href="{{ route('cartViewProduct') }}"><i class="icon-shopping-cart"></i> Cart</a></li>
+                            <li class="cart"><a href="{{ route('viewSavedProduct') }}"><i class="ion-ios-heart mr-1" aria-hidden="true"></i> Saved</a></li>
+                            <li class="cart"><a href="{{ route('dash') }}">My account</a></li>
                             <li class="cart">
-                                <li class="cart"><a href="{{route('cartViewProduct')}}"><i class="icon-shopping-cart"></i> Cart</a></li>
-                                <li class="cart"><a href="{{route('viewSavedProduct')}}"><i class="me-1 fa fa-heart fa-lg"></i> Saved</a></li>
-
-                                <x-app-layout>
-
-                                </x-app-layout>
+                                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-link p-0">Log out</button>
+                                </form>
                             </li>
                             @else
                             @if (Route::has('register'))
@@ -63,12 +64,12 @@
                         <div class="owl-carousel2">
                             <div class="item">
                                 <div class="col">
-                                    <h3><a href="#">25% off (Almost) Everything! Use Code: Summer Sale</a></h3>
+                                    <h3><a href="{{ route('home') }}#products">25% off (Almost) Everything! Use Code: Summer Sale</a></h3>
                                 </div>
                             </div>
                             <div class="item">
                                 <div class="col">
-                                    <h3><a href="#">Our biggest sale yet 50% off all summer shoes</a></h3>
+                                    <h3><a href="{{ route('home') }}#products">Our biggest sale yet 50% off all summer shoes</a></h3>
                                 </div>
                             </div>
                         </div>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 
@@ -35,7 +35,7 @@
                       <div class="card-header-form">
                         <form action = "{{route('productSearch')}}" method = "GET">
                           <div class="input-group">
-                            <input type="text" name="search" class="form-control" placeholder="Search">
+                            <input type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Search" maxlength="100">
                             <div class="input-group-btn">
                               <button class="btn btn-primary"><i class="fas fa-search"></i></button>
                             </div>
@@ -44,7 +44,7 @@
                       </div>
                     </div>
                     @php
-                        $i = 1;
+                        $i = $products->firstItem() ?? 1;
                     @endphp
                     <div class="card-body p-0">
                       <div class="table-responsive">
@@ -58,26 +58,26 @@
                             <th>Discount Price</th>
                             <th>Quantity</th>
                             <th>Description</th>
-                            <th>Status</th>
+                            <th>Availability</th>
                             <th>Edit</th>
                             <th>Delete</th>
                           </tr>
-                          @foreach ($products  as $product)
+                          @forelse ($products as $product)
 
                           <tr>
                               <td>{{$i}}</td>
                               <td>{{$product->category}}</td>
                               <td>{{$product->name}}</td>
                             <td>
-                                <img alt="image" src="{{ asset('storage/product-img/' . $product->img) }}"  width="85"
-                                data-toggle="tooltip" title="Wildan Ahdian">
+                                <img alt="{{ $product->name }}" src="{{ asset($product->img ? 'storage/product-img/'.$product->img : 'home/images/item-1.jpg') }}" width="85" loading="lazy" decoding="async">
                             </td>
                             <td>{{$product->price}} $</td>
                             <td>{{$product->discount_price}} $</td>
                             <td>{{$product->quantity}}</td>
-                            <td>{{$product->desc}}</td>
+                              <td>{{ \Illuminate\Support\Str::limit($product->desc, 100) }}</td>
                             <td>
-                                <div class="badge badge-success">Completed</div>
+                                @php($inStock = (int) $product->quantity > 0)
+                                <span class="badge badge-{{ $inStock ? 'success' : 'danger' }}">{{ $inStock ? 'In stock' : 'Out of stock' }}</span>
                             </td>
                             <td><a href="{{route('productEdit', $product->id)}}" class="btn btn-primary">Edit</a></td>
                             <td><form action="{{ route('productDelete', $product->id) }}" method="post">
@@ -90,7 +90,9 @@
                         @php
                             $i++;
                         @endphp
-                        @endforeach
+                        @empty
+                          <tr><td colspan="11" class="text-center py-4 text-muted">No products found.</td></tr>
+                        @endforelse
                       </table>
                     </div>
                   </div>

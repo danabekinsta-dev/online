@@ -1,10 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 
 <!-- index.html  21 Nov 2019 03:44:50 GMT -->
 <head>
-    <link rel="stylesheet" href="">
     @include('admin.css')
 </head>
 
@@ -14,8 +13,7 @@
     <div class="main-wrapper main-wrapper-1">
       <div class="navbar-bg"></div>
         @include('admin.navbar')
-      <div class="main-sidebar sidebar-s
-      tyle-2">
+      <div class="main-sidebar sidebar-style-2">
        @include('admin.sidebar')
 </div>
       <!-- Main Content -->
@@ -32,22 +30,22 @@
       <div class="col-12 col-md-6 col-lg-6">
         <div class="card">
           <div class="card-header">
-            <h4>Category Add</h4>
+            <h4>Edit Category</h4>
           </div>
-          <div class="card-body">
-            <form action="{{route('categoryUpdate')}}" method="post">
-                @csrf
-            <div class="form-group">
-              <label>Name</label>
-              <input type="hidden" value="{{$category->id}}" name="id">
-              <input type="text" name="name" value="{{$category->name}}" class="form-control">
+          <form action="{{ route('categoryUpdate') }}" method="POST">
+            @csrf
+            <input type="hidden" name="id" value="{{ $category->id }}">
+            <div class="card-body">
+              <div class="form-group">
+                <label for="category-name">Name</label>
+                <input id="category-name" type="text" name="name" value="{{ old('name', $category->name) }}" maxlength="255" class="form-control" required>
+                @error('name')<small class="text-danger">{{ $message }}</small>@enderror
+              </div>
             </div>
-
-        </div>
             <div class="card-footer text-right">
-                <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <button class="btn btn-primary" type="submit">Save category</button>
             </div>
-        </form>
+          </form>
         </div>
 
       </div>

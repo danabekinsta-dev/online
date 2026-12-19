@@ -32,19 +32,19 @@
           <div class="card-header">
             <h4>Category Add</h4>
           </div>
-          <div class="card-body">
-            <form action="{{route('categoryStore')}}" method="post">
-                @csrf
-            <div class="form-group">
-              <label>Name</label>
-              <input type="text" name="name" class="form-control">
+          <form action="{{ route('categoryStore') }}" method="POST">
+            @csrf
+            <div class="card-body">
+              <div class="form-group">
+                <label for="category-name">Name</label>
+                <input id="category-name" type="text" name="name" value="{{ old('name') }}" maxlength="255" class="form-control" required>
+                @error('name')<small class="text-danger">{{ $message }}</small>@enderror
+              </div>
             </div>
-
-        </div>
             <div class="card-footer text-right">
-                <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <button class="btn btn-primary" type="submit">Add category</button>
             </div>
-        </form>
+          </form>
         </div>
 
       </div>
@@ -66,9 +66,9 @@
                     <th>Delete</th>
                   </tr>
                   @php
-                      $i = 1;
+                      $i = $categories->firstItem() ?? 1;
                   @endphp
-                  @foreach ($categories as $category)
+                  @forelse ($categories as $category)
 
                   <tr>
                       <td>{{$i}}</td>
@@ -89,7 +89,9 @@
                     @php
                         $i++;
                     @endphp
-                    @endforeach
+                    @empty
+                      <tr><td colspan="6" class="text-center py-4 text-muted">No categories yet.</td></tr>
+                    @endforelse
 
                 </table>
                 {{$categories->links()}}
